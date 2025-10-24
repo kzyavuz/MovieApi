@@ -1,4 +1,5 @@
-﻿using MovieApi.Application.Features.CQRSDesignPattern.Commands.CategoryCommands;
+﻿using MoviApi.Domain.Entities.Enum;
+using MovieApi.Application.Features.CQRSDesignPattern.Commands.CategoryCommands;
 using MovieApi.Persistence.Context;
 using System;
 using System.Collections.Generic;
@@ -17,15 +18,14 @@ namespace MovieApi.Application.Features.CQRSDesignPattern.Handlers.CategoryHandl
             _context = context;
         }
 
-        public async void Handle(UpdateCategoryCommand command)
+        public async Task Handle(UpdateCategoryCommand command)
         {
             var value = await _context.Categories.FindAsync(command.Id);
 
             if (value != null)
             {
                 value.CategoryName = command.CategoryName;
-                value.Status = command.Status;
-                value.UpdatedAt = command.UpdatedAt;
+                value.UpdatedAt = DateTime.UtcNow;
 
                 await _context.SaveChangesAsync();
             }

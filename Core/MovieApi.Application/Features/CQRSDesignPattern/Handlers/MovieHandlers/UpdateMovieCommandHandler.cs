@@ -10,7 +10,7 @@ namespace MovieApi.Application.Features.CQRSDesignPattern.Handlers.MovieHandlers
         {
             _context = context;
         }
-        public async void Handle(UpdateMovieCommand command)
+        public async Task Handle(UpdateMovieCommand command)
         {
             var value = await _context.Movies.FindAsync(command.Id);
 
@@ -19,11 +19,10 @@ namespace MovieApi.Application.Features.CQRSDesignPattern.Handlers.MovieHandlers
                 value.Title = command.Title;
                 value.CoverImageUrl = command.CoverImageUrl;
                 value.Rating = command.Rating;
-                value.Desctiption = command.Desctiption;
+                value.Description = command.Description;
                 value.Duration = command.Duration;
                 value.ReleaseDate = command.ReleaseDate;
-                value.Status = command.Status;
-                value.UpdatedAt = command.UpdatedAt;
+                value.UpdatedAt = DateTime.Now;
 
                 await _context.SaveChangesAsync();
             }

@@ -1,4 +1,5 @@
 ﻿using MoviApi.Domain.Entities;
+using MoviApi.Domain.Entities.Enum;
 using MovieApi.Application.Features.CQRSDesignPattern.Commands.MovieCommands;
 using MovieApi.Persistence.Context;
 
@@ -13,18 +14,18 @@ namespace MovieApi.Application.Features.CQRSDesignPattern.Handlers.MovieHandlers
             _context = context;
         }
 
-        public async void Handle(CreateMovieCommand command)
+        public async Task Handle(CreateMovieCommand command)
         {
             var newMovie = new Movie
             {
                 Title = command.Title,
                 CoverImageUrl = command.CoverImageUrl,
                 Rating = command.Rating,
-                Desctiption = command.Desctiption,
+                Description = command.Description,
                 Duration = command.Duration,
                 ReleaseDate = command.ReleaseDate,
-                CreatedAt = command.CreatedAt,
-                Status = command.Status
+                CreatedAt = DateTime.UtcNow,
+                Status = DataStatus.Active
             };
 
             await _context.Movies.AddAsync(newMovie);

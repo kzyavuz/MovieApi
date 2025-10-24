@@ -16,13 +16,13 @@ namespace MovieApi.Application.Features.CQRSDesignPattern.Handlers.MovieHandlers
         {
             _context = context;
         }
-        public async void Handle(RemoveMovieCommand command)
+        public async Task Handle(RemoveMovieCommand command)
         {
             var value = _context.Movies.Find(command.Id);
             if (value != null)
             {
-                value.DeletedAt = command.DeletedAt;
-                value.Status = command.Status;
+                value.DeletedAt = DateTime.UtcNow;
+                value.Status = DataStatus.Deleted;
 
                 await _context.SaveChangesAsync();
             }

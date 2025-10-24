@@ -4,8 +4,11 @@ namespace MovieApi.Application.Features.CQRSDesignPattern.Commands.MovieCommands
 {
     public class RemoveMovieCommand
     {
+        public RemoveMovieCommand(int id)
+        {
+            Id = id;
+        }
+
         public int Id { get; set; }
-        public DateTime DeletedAt { get; set; }
-        public DataStatus Status { get; set; }
     }
 }

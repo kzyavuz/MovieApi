@@ -1,4 +1,5 @@
-﻿using MovieApi.Application.Features.CQRSDesignPattern.Commands.CategoryCommands;
+﻿using MoviApi.Domain.Entities.Enum;
+using MovieApi.Application.Features.CQRSDesignPattern.Commands.CategoryCommands;
 using MovieApi.Persistence.Context;
 
 namespace MovieApi.Application.Features.CQRSDesignPattern.Handlers.CategoryHandlers
@@ -11,14 +12,14 @@ namespace MovieApi.Application.Features.CQRSDesignPattern.Handlers.CategoryHandl
         {
             _context = context;
         }
-        public async void Handle(RemoveCategoryCommand command)
+        public async Task Handle(RemoveCategoryCommand command)
         {
             var value = _context.Categories.Find(command.Id);
 
             if (value != null)
             {
-                value.DeletedAt = command.DeletedAt;
-                value.Status = command.Status;
+                value.DeletedAt = DateTime.UtcNow;
+                value.Status = DataStatus.Deleted;
 
                 await _context.SaveChangesAsync();
             }

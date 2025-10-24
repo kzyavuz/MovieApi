@@ -7,10 +7,8 @@ namespace MovieApi.Application.Features.CQRSDesignPattern.Commands.MovieCommands
         public string Title { get; set; }
         public string CoverImageUrl { get; set; }
         public decimal Rating { get; set; }
-        public string Desctiption { get; set; }
+        public string Description { get; set; }
         public int Duration { get; set; }
         public DateTime ReleaseDate { get; set; }
-        public DateTime CreatedAt { get; set; }
-        public DataStatus Status { get; set; }
     }
 }

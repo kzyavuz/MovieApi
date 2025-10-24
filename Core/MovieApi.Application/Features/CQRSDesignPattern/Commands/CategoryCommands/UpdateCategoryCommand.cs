@@ -6,7 +6,5 @@ namespace MovieApi.Application.Features.CQRSDesignPattern.Commands.CategoryComma
     {
         public int Id { get; set; }
         public string CategoryName { get; set; }
-        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
-        public DataStatus Status { get; set; }
     }
 }

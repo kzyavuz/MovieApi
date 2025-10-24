@@ -1,4 +1,5 @@
 ﻿using MoviApi.Domain.Entities;
+using MoviApi.Domain.Entities.Enum;
 using MovieApi.Application.Features.CQRSDesignPattern.Commands.CategoryCommands;
 using MovieApi.Persistence.Context;
 
@@ -13,13 +14,13 @@ namespace MovieApi.Application.Features.CQRSDesignPattern.Handlers.CategoryHandl
             _context = context;
         }
 
-        public async void Handle(CreateCategoryCommand command)
+        public async Task Handle(CreateCategoryCommand command)
         {
             var newCategory = new Category
             {
                 CategoryName = command.CategoryName,
-                CreatedAt = command.CreatedAt,
-                Status = command.Status
+                CreatedAt = DateTime.UtcNow,
+                Status = DataStatus.Active
             };
             await _context.Categories.AddAsync(newCategory);
             await _context.SaveChangesAsync();
