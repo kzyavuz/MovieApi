@@ -3,7 +3,6 @@ using Microsoft.EntityFrameworkCore.Metadata;
 using MovieApi.Application.Features.CQRSDesignPattern.Commands.CategoryCommands;
 using MovieApi.Application.Features.CQRSDesignPattern.Handlers.CategoryHandlers;
 using MovieApi.Application.Features.CQRSDesignPattern.Queries.CategoryQueries;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 namespace MovieApi.WebApi.Controllers
 {
     [Route("api/[controller]")]
@@ -63,9 +62,11 @@ namespace MovieApi.WebApi.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(500, new { success = false, message = "Kategori eklenirken bir hata oluştu.", error = ex.Message });
+                var errorMessage = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+                return StatusCode(500, new { success = false, message = "Kategori eklenirken bir hata oluştu.", error = errorMessage });
             }
         }
+
 
         [HttpPut]
         public async Task<IActionResult> Update([FromBody] UpdateCategoryCommand command)

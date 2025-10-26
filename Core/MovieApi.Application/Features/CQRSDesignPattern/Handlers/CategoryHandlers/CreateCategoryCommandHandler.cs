@@ -19,7 +19,6 @@ namespace MovieApi.Application.Features.CQRSDesignPattern.Handlers.CategoryHandl
             var newCategory = new Category
             {
                 CategoryName = command.CategoryName,
-                CreatedAt = DateTime.UtcNow,
                 Status = DataStatus.Active
             };
             await _context.Categories.AddAsync(newCategory);

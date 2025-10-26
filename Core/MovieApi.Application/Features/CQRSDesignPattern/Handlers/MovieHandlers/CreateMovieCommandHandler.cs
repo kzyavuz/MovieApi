@@ -24,7 +24,6 @@ namespace MovieApi.Application.Features.CQRSDesignPattern.Handlers.MovieHandlers
                 Description = command.Description,
                 Duration = command.Duration,
                 ReleaseDate = command.ReleaseDate,
-                CreatedAt = DateTime.UtcNow,
                 Status = DataStatus.Active
             };
 

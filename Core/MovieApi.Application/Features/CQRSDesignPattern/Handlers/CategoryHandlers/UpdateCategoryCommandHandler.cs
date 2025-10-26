@@ -25,7 +25,7 @@ namespace MovieApi.Application.Features.CQRSDesignPattern.Handlers.CategoryHandl
             if (value != null)
             {
                 value.CategoryName = command.CategoryName;
-                value.UpdatedAt = DateTime.UtcNow;
+                value.UpdatedAt = DateTime.Now;
 
                 await _context.SaveChangesAsync();
             }

@@ -1,4 +1,6 @@
-﻿using MovieApi.Application.Features.CQRSDesignPattern.Queries.MovieQueries;
+﻿using Microsoft.EntityFrameworkCore;
+using MoviApi.Domain.Entities.Enum;
+using MovieApi.Application.Features.CQRSDesignPattern.Queries.MovieQueries;
 using MovieApi.Application.Features.CQRSDesignPattern.Results.MovieResult;
 using MovieApi.Persistence.Context;
 
@@ -15,7 +17,7 @@ namespace MovieApi.Application.Features.CQRSDesignPattern.Handlers.MovieHandlers
 
         public async Task<GetMovieByIdQueryResult> Handle(GetMovieByIdQuery query)
         {
-            var value = await _context.Movies.FindAsync(query.Id);
+            var value = await _context.Movies.AsNoTracking().FirstOrDefaultAsync(x => x.Status == DataStatus.Active && x.Id == query.Id);
             if (value != null)
             {
                 return new GetMovieByIdQueryResult

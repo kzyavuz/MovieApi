@@ -1,11 +1,8 @@
-﻿using MovieApi.Application.Features.CQRSDesignPattern.Queries.CategoryQueries;
+﻿using Microsoft.EntityFrameworkCore;
+using MoviApi.Domain.Entities.Enum;
+using MovieApi.Application.Features.CQRSDesignPattern.Queries.CategoryQueries;
 using MovieApi.Application.Features.CQRSDesignPattern.Results.CategoryResult;
 using MovieApi.Persistence.Context;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MovieApi.Application.Features.CQRSDesignPattern.Handlers.CategoryHandlers
 {
@@ -20,7 +17,7 @@ namespace MovieApi.Application.Features.CQRSDesignPattern.Handlers.CategoryHandl
 
         public async Task<GetCategoryByIdQueryResult> Handle(GetCategoryByIdQuery query)
         {
-            var value = await _context.Categories.FindAsync(query.Id);
+            var value = await _context.Categories.AsNoTracking().FirstOrDefaultAsync(x => x.Status == DataStatus.Active && x.Id == query.Id);
 
             if (value != null)
             {
